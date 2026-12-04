@@ -1,0 +1,56 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Rota Brasil"
+config/description="Jogo de corrida em mundo aberto inspirado em regiões brasileiras."
+config/version="0.1.0"
+run/main_scene="res://scenes/world/open_world.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[autoload]
+
+InputBindings="*res://scripts/autoload/input_bindings.gd"
+GraphicsSettings="*res://scripts/autoload/graphics_settings.gd"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="vehicles"
+3d_physics/layer_3="props"
+
+[physics]
+
+common/physics_ticks_per_second=120
+common/max_physics_steps_per_frame=12
+common/physics_jitter_fix=0.0
+common/physics_interpolation=true
+
+[rendering]
+
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+environment/defaults/default_clear_color=Color(0.55, 0.7, 0.85, 1)
+
+[shader_globals]
+
+night_amount={
+"type": "float",
+"value": 0.0
+}

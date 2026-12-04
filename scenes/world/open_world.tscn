@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/open_world/open_world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/world/environment/day_night_cycle.gd" id="2_daynight"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/vehicle_base.tscn" id="3_vehicle"]
+[ext_resource type="PackedScene" path="res://scenes/camera/chase_camera.tscn" id="4_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/driving_hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tuning_panel.tscn" id="6_tuning"]
+
+[node name="OpenWorld" type="Node3D"]
+script = ExtResource("1_world")
+vehicle_scene = ExtResource("3_vehicle")
+fall_reset_height = -20.0
+
+[node name="DayNight" type="Node3D" parent="."]
+script = ExtResource("2_daynight")
+
+[node name="ChaseCamera" parent="." instance=ExtResource("4_camera")]
+
+[node name="DrivingHud" parent="." instance=ExtResource("5_hud")]
+
+[node name="TuningPanel" parent="." instance=ExtResource("6_tuning")]

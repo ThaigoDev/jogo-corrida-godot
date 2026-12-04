@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/chase_camera.gd" id="1_cam"]
+
+[node name="ChaseCamera" type="Node3D"]
+script = ExtResource("1_cam")
+
+[node name="SpringArm" type="SpringArm3D" parent="."]
+collision_mask = 1
+spring_length = 6.4
+margin = 0.2
+
+[node name="Camera" type="Camera3D" parent="SpringArm"]
+current = true
+fov = 70.0
+near = 0.08
+far = 4000.0

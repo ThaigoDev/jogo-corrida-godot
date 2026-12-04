@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/test_track/test_track.gd" id="1_track"]
+[ext_resource type="Script" path="res://scripts/world/environment/world_lighting.gd" id="2_light"]
+[ext_resource type="Script" path="res://scripts/world/test_track/test_track_builder.gd" id="3_builder"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/vehicle_base.tscn" id="4_vehicle"]
+[ext_resource type="PackedScene" path="res://scenes/camera/chase_camera.tscn" id="5_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/driving_hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tuning_panel.tscn" id="7_tuning"]
+
+[node name="TestTrack" type="Node3D"]
+script = ExtResource("1_track")
+vehicle_scene = ExtResource("4_vehicle")
+
+[node name="WorldLighting" type="Node3D" parent="."]
+script = ExtResource("2_light")
+
+[node name="Track" type="Node3D" parent="."]
+script = ExtResource("3_builder")
+
+[node name="ChaseCamera" parent="." instance=ExtResource("5_camera")]
+
+[node name="DrivingHud" parent="." instance=ExtResource("6_hud")]
+
+[node name="TuningPanel" parent="." instance=ExtResource("7_tuning")]

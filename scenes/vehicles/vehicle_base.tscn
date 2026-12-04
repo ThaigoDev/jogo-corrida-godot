@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle/vehicle_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/physics/raycast_wheel.gd" id="2_wheel"]
+[ext_resource type="Script" path="res://scripts/vehicle/input/player_vehicle_input.gd" id="3_input"]
+[ext_resource type="Resource" path="res://resources/vehicles/onca_gt.tres" id="4_cfg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.86, 0.5, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cabin"]
+size = Vector3(1.5, 0.42, 2.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(1.86, 0.5, 4.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hood"]
+size = Vector3(1.7, 0.08, 1.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cabin"]
+size = Vector3(1.5, 0.42, 2.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_roof"]
+size = Vector3(1.38, 0.06, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_spoiler"]
+size = Vector3(1.6, 0.06, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_spoiler_leg"]
+size = Vector3(0.08, 0.2, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_light"]
+size = Vector3(0.42, 0.12, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="Mat_glass"]
+albedo_color = Color(0.04, 0.06, 0.08, 1)
+metallic = 0.4
+roughness = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Mat_trim"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_headlight"]
+albedo_color = Color(1, 0.97, 0.88, 1)
+emission_enabled = true
+emission = Color(1, 0.95, 0.85, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_taillight"]
+albedo_color = Color(0.6, 0.02, 0.02, 1)
+emission_enabled = true
+emission = Color(1, 0.05, 0.03, 1)
+emission_energy_multiplier = 1.5
+
+[node name="Vehicle" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_ctrl")
+config = ExtResource("4_cfg")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="CabinCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0.25)
+shape = SubResource("BoxShape3D_cabin")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Chassis" type="MeshInstance3D" parent="Body" groups=["vehicle_paint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("BoxMesh_body")
+
+[node name="Hood" type="MeshInstance3D" parent="Body" groups=["vehicle_paint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, -1.35)
+mesh = SubResource("BoxMesh_hood")
+
+[node name="Cabin" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0.25)
+mesh = SubResource("BoxMesh_cabin")
+surface_material_override/0 = SubResource("Mat_glass")
+
+[node name="Roof" type="MeshInstance3D" parent="Body" groups=["vehicle_paint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0.3)
+mesh = SubResource("BoxMesh_roof")
+
+[node name="Spoiler" type="MeshInstance3D" parent="Body" groups=["vehicle_paint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 2.0)
+mesh = SubResource("BoxMesh_spoiler")
+
+[node name="SpoilerLegL" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.39, 2.0)
+mesh = SubResource("BoxMesh_spoiler_leg")
+surface_material_override/0 = SubResource("Mat_trim")
+
+[node name="SpoilerLegR" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.39, 2.0)
+mesh = SubResource("BoxMesh_spoiler_leg")
+surface_material_override/0 = SubResource("Mat_trim")
+
+[node name="HeadlightL" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.14, -2.16)
+mesh = SubResource("BoxMesh_light")
+surface_material_override/0 = SubResource("Mat_headlight")
+
+[node name="HeadlightR" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.14, -2.16)
+mesh = SubResource("BoxMesh_light")
+surface_material_override/0 = SubResource("Mat_headlight")
+
+[node name="TaillightL" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.18, 2.16)
+mesh = SubResource("BoxMesh_light")
+surface_material_override/0 = SubResource("Mat_taillight")
+
+[node name="TaillightR" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.18, 2.16)
+mesh = SubResource("BoxMesh_light")
+surface_material_override/0 = SubResource("Mat_taillight")
+
+[node name="WheelFL" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.81, 0, -1.325)
+script = ExtResource("2_wheel")
+axle = 0
+side = 0
+
+[node name="WheelFR" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81, 0, -1.325)
+script = ExtResource("2_wheel")
+axle = 0
+side = 1
+
+[node name="WheelRL" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.81, 0, 1.325)
+script = ExtResource("2_wheel")
+axle = 1
+side = 0
+
+[node name="WheelRR" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81, 0, 1.325)
+script = ExtResource("2_wheel")
+axle = 1
+side = 1
+
+[node name="PlayerInput" type="Node" parent="."]
+script = ExtResource("3_input")
